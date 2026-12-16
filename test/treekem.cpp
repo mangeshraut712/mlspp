@@ -376,10 +376,11 @@ TEST_CASE_METHOD(TreeKEMTest, "TreeKEM slice_path skips the commit's joiners")
   REQUIRE(coords_for(LeafIndex{ 3 }).resolution_node_index == 2);
 
   // slice_path() has to hand back the same ciphertext for each of them.
-  auto recipients = std::vector<LeafIndex>{};
-  for (uint32_t i : { 0u, 2u, 3u }) {
-    recipients.push_back(LeafIndex{ i });
-  }
+  const auto recipients = std::vector<LeafIndex>{
+    LeafIndex{ 0 },
+    LeafIndex{ 2 },
+    LeafIndex{ 3 },
+  };
   for (const auto& to : recipients) {
     CAPTURE(to.val);
     const auto coords = coords_for(to);
