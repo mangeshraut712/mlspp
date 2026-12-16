@@ -723,8 +723,13 @@ TreeKEMPublicKey::slice_path(
     if (!toi.is_below(node)) {
       return false;
     }
-    return stdx::any_of(
-      resolution, [&](const auto& res_node) { return toi.is_below(res_node); });
+    return stdx::any_of(resolution, [&](const auto& res_node) {
+      const auto excluded =
+        stdx::any_of(joiner_locations, [&](const auto& leaf) {
+          return res_node == NodeIndex(leaf);
+        });
+      return !excluded && toi.is_below(res_node);
+    });
   });
   if (!covered) {
     throw ProtocolError("Decryption node not found");

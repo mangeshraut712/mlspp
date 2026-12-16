@@ -393,6 +393,8 @@ TEST_CASE_METHOD(TreeKEMTest, "TreeKEM slice_path skips the commit's joiners")
     REQUIRE(ciphertext == expected);
   }
 
+  REQUIRE_THROWS_AS(pub.slice_path(path, e, x, { x }), ProtocolError);
+
   // A commit that adds no one has nothing to leave out, so the overload that
   // takes no joiners has to keep working for the leaves it was written for.
   priv = pub.update(e, random_bytes(32), group_id, sig_privs[4], {});
