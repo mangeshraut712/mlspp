@@ -699,6 +699,12 @@ TreeKEMPublicKey::implant_slice(const TreeSlice& slice)
 }
 
 std::tuple<HPKECiphertext, NodeIndex>
+TreeKEMPublicKey::slice_path(UpdatePath path, LeafIndex from, LeafIndex to) const
+{
+  return slice_path(path, from, to, {});
+}
+
+std::tuple<HPKECiphertext, NodeIndex>
 TreeKEMPublicKey::slice_path(
   UpdatePath path,
   LeafIndex from,

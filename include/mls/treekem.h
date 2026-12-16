@@ -186,10 +186,7 @@ struct TreeKEMPublicKey
     const std::vector<LeafIndex>& joiner_locations) const;
   std::tuple<HPKECiphertext, NodeIndex> slice_path(UpdatePath path,
                                                    LeafIndex from,
-                                                   LeafIndex to) const
-  {
-    return slice_path(path, from, to, {});
-  }
+                                                   LeafIndex to) const;
 
   struct AncestorIndex
   {
